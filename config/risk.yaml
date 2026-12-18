@@ -1,0 +1,29 @@
+# 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+# ════════════════════════════════════════════════════════════════
+# NEXUS AUTO SYSTEM - Risk Management Configuration
+# ════════════════════════════════════════════════════════════════
+# Risk is the GATEKEEPER. No trade executes without passing
+# through every check in the risk engine chain.
+# ════════════════════════════════════════════════════════════════
+
+risk:
+  # ─── Position Sizing ───────────────────────────────────────
+  max_risk_per_trade_pct: 1.0        # Max account % risked per trade
+  min_risk_reward: 1.5               # Minimum R:R ratio to accept
+
+  # ─── Loss Limits ───────────────────────────────────────────
+  max_daily_loss_pct: 3.0            # Halt trading if daily loss exceeds this %
+  max_drawdown_pct: 10.0             # Halt trading if drawdown exceeds this %
+
+  # ─── Position Limits ───────────────────────────────────────
+  max_open_positions: 5
+  max_correlated_positions: 2
+  correlation_threshold: 0.7
+
+  # ─── Default SL/TP (ATR-based) ────────────────────────────
+  default_sl_atr_multiplier: 1.5
+  default_tp_atr_multiplier: 3.0
+
+  # ─── Warning Thresholds ────────────────────────────────────
+  drawdown_warning_pct: 7.0           # Warning when drawdown crosses this
+  daily_loss_warning_pct: 2.0         # Warning when daily loss crosses this

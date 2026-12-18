@@ -1,0 +1,53 @@
+# ════════════════════════════════════════════════════════════════
+# NEXUS AUTO SYSTEM - Strategy Configuration
+# ════════════════════════════════════════════════════════════════
+
+strategies:
+  # ─── Timeframes ─────────────────────────────────────────────
+  default_timeframe: "H1"
+  entry_timeframe: "M15"
+  bias_timeframe: "H4"
+
+  # ─── Enabled strategies (Phase 1) ───────────────────────────
+  enabled_strategies:
+    - smc
+    - mean_reversion
+    - breakout
+  # Phase 2 additions:
+  # - harmonic_fib
+  # - limited_grid
+
+  # ─── Watched symbols ────────────────────────────────────────
+  symbols:
+    - EURUSD
+    - GBPUSD
+    - XAUUSD
+
+  # ─── Per-strategy overrides ────────────────────────────────
+
+  smc:
+    ob_lookback: 50
+    fvg_min_gap_pips: 2
+
+  mean_reversion:
+    bb_period: 20
+    bb_std: 2
+    rsi_period: 14
+    rsi_oversold: 30
+    rsi_overbought: 70
+
+  breakout:
+    lookback: 50
+    min_consolidation_candles: 20
+    volume_multiplier: 1.5
+
+  # Phase 2 strategy configs (inactive by default)
+  harmonic_fib:
+    pattern_lookback: 200
+    min_quality_score: 0.7
+
+  limited_grid:
+    grid_spacing_pips: 20
+    max_levels: 5
+    max_total_lots: 0.5
+    adx_threshold: 25

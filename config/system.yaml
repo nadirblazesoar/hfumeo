@@ -1,0 +1,57 @@
+# 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+# ════════════════════════════════════════════════════════════════
+# NEXUS AUTO SYSTEM - System Configuration
+# ════════════════════════════════════════════════════════════════
+# All settings here can be overridden via NEXUS_* environment variables.
+# See README.md for the full environment variable map.
+# ════════════════════════════════════════════════════════════════
+
+# ─── MetaTrader 5 ─────────────────────────────────────────────
+mt5:
+  login: 0
+  password: ""
+  server: ""
+  path: ""
+  timeout: 30000
+  ping_timeout: 5000
+  demo: true
+  enabled: true
+
+# ─── Trading ──────────────────────────────────────────────────
+trading:
+  live_trading: false       # Phase 1: OFF — must be explicitly enabled
+  paper_trading: true
+  max_slippage_pips: 3.0
+  retry_attempts: 3
+  retry_delay_sec: 1.0
+  magic_number: 777001
+  comment_prefix: "NEXUS"
+
+# ─── Browser Automation ──────────────────────────────────────
+browser:
+  chrome_profile_path: ""
+  headless: true
+  page_load_timeout: 30
+  browser_timeout: 60
+  enabled: true
+
+# ─── Dashboard ────────────────────────────────────────────────
+dashboard:
+  host: "127.0.0.1"
+  port: 8900
+  enabled: true
+  ws_heartbeat_interval: 30
+
+# ─── Logging ──────────────────────────────────────────────────
+log:
+  level: "INFO"
+  format: "%(asctime)s | %(name)-25s | %(levelname)-8s | %(message)s"
+  max_file_size_mb: 50
+  backup_count: 5
+  console_output: true
+
+# ─── AI / ML ──────────────────────────────────────────────────
+ai:
+  mode: "research"           # research | meta_label | live_rl
+  feature_cache_size: 10000
+  backtest_window_days: 365
